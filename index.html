@@ -235,25 +235,26 @@ history.unshift(sumDrop);
 if (history.length > 6) history.pop();
 updateHistory();
 
-  // --- Listener de teclado ---
-document.addEventListener("keydown", function(event) {
-  
-  if (event.key === "Enter") {
-    rollBtn.click(); 
-  }
-  if (event.key === "a") {
-    modo = "probAlta";
-    rollBtn.click(); 
-  }
-  if (event.key === "r") {
-    modo = "fullSeis";
-    rollBtn.click(); 
-  }
-});
-
-
   // Después de una tirada, volvemos al modo 'normal' para no dejar el truco activo.
   modo = 'normal';
+});
+
+  // --- Listener de teclado ---
+document.addEventListener("keydown", function(event) {
+  if (event.key === "a") {
+    modo = "probAlta";
+    rollBtn.click();
+    modo = "normal";
+  }
+  else if (event.key === "r") {
+    modo = "fullSeis";
+    rollBtn.click();
+    modo = "normal";
+  }
+  else if (event.key === "Enter") {
+    event.preventDefault(); // ← evita el disparo nativo del botón
+    rollBtn.click();
+  }
 });
 
 // Actualiza las casillas de dados y la suma, y marca el/los mínimo(s)
